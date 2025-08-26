@@ -1,0 +1,193 @@
+1. Sum of Natural Numbers
+#include <stdio.h>
+int main() {
+    int n, sum = 0;
+    printf("Enter N: ");
+    scanf("%d", &n);
+
+    for(int i = 1; i <= n; i++) {
+        sum += i;
+    }
+    printf("Sum = %d\n", sum);
+    return 0;
+}
+
+2. Multiplication Table
+#include <stdio.h>
+int main() {
+    int n;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for(int i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", n, i, n*i);
+    }
+    return 0;
+}
+
+3. Factorial of a Number
+#include <stdio.h>
+int main() {
+    int n, fact = 1;
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for(int i = 1; i <= n; i++) {
+        fact *= i;
+    }
+    printf("Factorial = %d\n", fact);
+    return 0;
+}
+
+4. Count Digits in a Number
+#include <stdio.h>
+int main() {
+    int num, count = 0;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    while(num != 0) {
+        num /= 10;
+        count++;
+    }
+    printf("Digits = %d\n", count);
+    return 0;
+}
+
+5. Sum of Digits
+#include <stdio.h>
+int main() {
+    int num, sum = 0;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    while(num != 0) {
+        sum += num % 10;
+        num /= 10;
+    }
+    printf("Sum of digits = %d\n", sum);
+    return 0;
+}
+
+6. Palindrome Number
+#include <stdio.h>
+int main() {
+    int num, rev = 0, temp;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    temp = num;
+
+    while(temp != 0) {
+        rev = rev * 10 + temp % 10;
+        temp /= 10;
+    }
+
+    if(num == rev) printf("Palindrome\n");
+    else printf("Not Palindrome\n");
+
+    return 0;
+}
+
+7. Fibonacci Series
+#include <stdio.h>
+int main() {
+    int n, a = 0, b = 1, c;
+    printf("Enter N terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci Series: ");
+    for(int i = 1; i <= n; i++) {
+        printf("%d ", a);
+        c = a + b;
+        a = b;
+        b = c;
+    }
+    return 0;
+}
+
+8. Prime Number Check
+#include <stdio.h>
+int main() {
+    int num, flag = 1;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+
+    if(num <= 1) flag = 0;
+    else {
+        for(int i = 2; i*i <= num; i++) {
+            if(num % i == 0) {
+                flag = 0;
+                break;
+            }
+        }
+    }
+
+    if(flag) printf("Prime\n");
+    else printf("Not Prime\n");
+
+    return 0;
+}
+
+9. Armstrong Number
+#include <stdio.h>
+int main() {
+    int num, sum = 0, temp, d;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    temp = num;
+
+    while(temp != 0) {
+        d = temp % 10;
+        sum += d*d*d;
+        temp /= 10;
+    }
+
+    if(sum == num) printf("Armstrong\n");
+    else printf("Not Armstrong\n");
+
+    return 0;
+}
+
+10. Strong Number
+#include <stdio.h>
+int fact(int n) {
+    int f = 1;
+    for(int i = 1; i <= n; i++) f *= i;
+    return f;
+}
+int main() {
+    int num, sum = 0, temp, d;
+    printf("Enter a number: ");
+    scanf("%d", &num);
+    temp = num;
+
+    while(temp != 0) {
+        d = temp % 10;
+        sum += fact(d);
+        temp /= 10;
+    }
+
+    if(sum == num) printf("Strong\n");
+    else printf("Not Strong\n");
+
+    return 0;
+}
+
+11. Pythagorean Triplets
+#include <stdio.h>
+int main() {
+    int limit;
+    printf("Enter limit: ");
+    scanf("%d", &limit);
+
+    for(int a = 1; a < limit; a++) {
+        for(int b = a+1; b < limit; b++) {
+            for(int c = b+1; c < limit; c++) {
+                if(a*a + b*b == c*c) {
+                    printf("(%d, %d, %d)\n", a, b, c);
+                }
+            }
+        }
+    }
+    return 0;
+}
